@@ -628,6 +628,20 @@ export function createCabinetStore({
     await audit(p, "token_revoked", id);
     return { ok: true };
   }
+  async function recipientExclusions(p, drafts, db) {
+    return (await db.query(
+      `SELECT 'stop' kind, id::text, recipient_id::text FROM cabinet_drafts WHERE owner_id=$1 AND recipient_id=ANY($2::bigint[]) AND stopped
+       UNION ALL SELECT 'history' kind, id::text, recipient_id::text FROM cabinet_jobs WHERE owner_id=$1 AND recipient_id=ANY($2::bigint[])
+       AND (status IN ('queued','sending','uncertain') OR (status='sent' AND coalesce(attempted_at,scheduled_at)>$3::timestamptz-interval '30 days')) ORDER BY kind,id`,
+      [p.owner_id, drafts.map(d=>String(d.recipient_id)), now()],
+    )).rows;
+  }
+  function publicContextAccess(p) {
+    assertScope(p, 'outreach:send');
+    assertScope(p, 'outreach:draft');
+    if (p.kind !== 'owner' && p.all_campaigns !== true)
+      throw fail('public_context_requires_all_campaigns', 403);
+  }
   async function snapshot(p, id, ids, kind, db) {
     const c = await campaign(
       p,
@@ -649,10 +663,12 @@ export function createCabinetStore({
         [p.owner_id, c.connection_id],
       )
     ).rows;
+    const exclusions = kind === 'launch' ? await recipientExclusions(p, ds, db) : [];
     return {
       c,
       ds,
       jobs,
+      exclusions,
       hash: digest(
         JSON.stringify({
           c: {
@@ -670,6 +686,7 @@ export function createCabinetStore({
           },
           ds,
           jobs,
+          exclusions,
         }),
       ),
     };
@@ -681,6 +698,7 @@ export function createCabinetStore({
       const s = await snapshot(p, id, ids, kind, db);
       if (s.ds.length !== ids.length) throw fail("draft_not_found", 404);
       if (kind === "launch") {
+        if (s.ds.some(d=>d.permission_kind === 'public_context')) publicContextAccess(p);
         if (!sendEnabled) throw fail("telegram_sending_disabled", 503);
         if (
           ["telegram_rate_limit", "telegram_delivery_uncertain"].includes(
@@ -702,15 +720,16 @@ export function createCabinetStore({
             .map((j) => String(j.recipient_id)),
         );
         if (
-          s.ds.some(
+          s.exclusions.length || s.ds.some(
             (d) =>
               d.stopped ||
-              !["request", "consent"].includes(d.permission_kind) ||
+              !["request", "consent", "public_context"].includes(d.permission_kind) ||
               d.permission_evidence.trim().length < 3 ||
               used.has(String(d.recipient_id)),
           )
         )
           throw fail("draft_not_eligible", 409);
+        for (const d of s.ds) validatePublicContext(d.permission_kind,d.permission_evidence,d.source_url);
       }
       const slots =
         kind === "launch"
@@ -739,6 +758,9 @@ export function createCabinetStore({
           recipient_id: String(d.recipient_id),
           recipient_source: d.recipient_source,
           body: d.body,
+          permission_kind: d.permission_kind,
+          permission_evidence: d.permission_evidence,
+          source_url: d.source_url,
           scheduled_at: slots[i] || null,
         })),
       };
@@ -787,6 +809,7 @@ export function createCabinetStore({
       );
       if (s.hash !== plan.snapshot) throw fail("plan_changed", 409);
       if (plan.kind === "launch") {
+        if (s.ds.some(d=>d.permission_kind === 'public_context')) publicContextAccess(p);
         if (!sendEnabled) throw fail("telegram_sending_disabled", 503);
         if (
           ["telegram_rate_limit", "telegram_delivery_uncertain"].includes(
@@ -906,11 +929,7 @@ export function createCabinetStore({
       username: c.username, expected_username: c.expected_username,
       status: c.connection_status, error: c.connection_error,
       daily_limit: c.daily_limit, window_start: c.window_start, window_end: c.window_end };
-    const exclusions = options.batch ? (await db.query(
-      `SELECT 'stop' kind, id::text, recipient_id::text FROM cabinet_drafts WHERE owner_id=$1 AND recipient_id=ANY($2::bigint[]) AND stopped
-       UNION ALL SELECT 'history' kind, id::text, recipient_id::text FROM cabinet_jobs WHERE owner_id=$1 AND recipient_id=ANY($2::bigint[])
-       AND (status IN ('queued','sending','uncertain') OR (status='sent' AND coalesce(attempted_at,scheduled_at)>$3::timestamptz-interval '30 days')) ORDER BY kind,id`,
-      [p.owner_id, ds.map(d=>d.recipient_id), now()])).rows : [];
+    const exclusions = options.batch ? await recipientExclusions(p, ds, db) : [];
     return { c, ds, jobs, siblings, exclusions, hash: digest(stableJson({settings, ds, jobs, siblings, options, ...(options.batch ? {exclusions} : {})})) };
   }
   function oneOffEligible(s, options) {

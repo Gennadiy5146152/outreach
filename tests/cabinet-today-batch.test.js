@@ -40,8 +40,10 @@ test('reviewed today batch supports twenty truthful public-context messages with
    assert.deepEqual((await query('SELECT daily_limit,window_start,window_end FROM cabinet_campaigns WHERE id=$1',[f.campaign_id])).rows[0],{daily_limit:20,window_start:'12:02:00',window_end:'15:55:00'});
    await assert.rejects(execute(f,plan),/confirmation_invalid/);
   });
-  await t.test('public context cannot pass through ordinary launch or legacy two-message exception',async()=>{
-   const f=await fixture();await assert.rejects(store.prepare(f.p,f.campaign_id,{draft_ids:[f.drafts[0].id]}),/draft_not_eligible/);
+  await t.test('ordinary launch schedules reviewed context on weekdays; legacy two-message exception still excludes it',async()=>{
+   const f=await fixture();const ordinary=await store.prepare(f.p,f.campaign_id,{draft_ids:[f.drafts[0].id]});
+   assert.equal(ordinary.preview.items[0].permission_kind,'public_context');
+   assert.ok(ordinary.preview.items[0].scheduled_at.startsWith('2026-11-30'));
    await assert.rejects(store.prepareOneOff(f.p,f.campaign_id,{...f.input,draft_ids:[f.drafts[0].id]}),/draft_not_eligible/);
   });
   await t.test('context evidence is truthful, linked and nonempty; unknown kinds still rejected',async()=>{

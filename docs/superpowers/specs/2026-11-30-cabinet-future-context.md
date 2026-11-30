@@ -1,0 +1,7 @@
+# Future scheduling of reviewed public-context outreach
+
+User requested scheduling the reviewed remaining Artem drafts on following days, then explicitly asked to fix the service after its `draft_not_eligible` rejection. Existing ordinary scheduling already handles future weekdays and occupied daily slots. Its allowlist excludes `public_context`, while the same-day batch validates that basis.
+
+Extend the existing ordinary prepare/execute path rather than inventing another scheduler or mislabelling cold contacts as requests. An ordinary launch containing public_context requires the same cabinet-wide send+draft authority as today's batch. Validate the exact JSON date/quote/source evidence again at prepare and bind it into the immutable preview. Check owner-wide stops and recent history across profiles and bind those exclusions to approval. Preserve 20/day as the campaign setting, its existing window, ordinary weekdays, today's occupied twenty slots, identity/FloodWait/uncertain checks, and explicit human approval of exact messages and times.
+
+No schema migration or Telegram worker behavior change is needed: these are ordinary future jobs, and their existing delivery checks apply. The old two-message exception stays request/consent-only. Stop plans remain usable regardless of basis. Do not send as part of tests or deployment; only fresh approved MCP execution may enqueue the reviewed recipients.
