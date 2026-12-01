@@ -1,0 +1,11 @@
+# Reviewed Telegram follow-up delivery
+
+Add a separate prepare/execute MCP operation for a follow-up in an existing interested conversation. Preserve cold-message anti-duplicate rules, immutable original drafts, existing daily quota and delivery windows. Only a reviewed current conversation with an inbound response and an unanswered outgoing offer from a previous Moscow calendar day qualifies. Exclude stopped recipients, deferred/declined/booked/not-target/unreviewed conversations and any newer inbound/outbound activity. Require a fresh exact preview and confirmation; recheck all conditions just before MTProto delivery under the existing owner/replies locks.
+
+1. Write failing database tests covering exact preparation, replay/stale/owner/scope rejection, recent replies and unchanged cold drafts. Run against a new disposable local PostgreSQL database.
+2. Add migration 039 for follow-up metadata and confirmation-plan kind. Add a store module and REST/MCP prepare/execute operations. Bind each follow-up to the reviewed conversation snapshot and inbound baseline. Permit only one reminder for a baseline. Preserve all existing limits and schedules.
+3. Add failing worker tests for cancellation on changed conversation/stop/outcome before any RPC. Implement guard under delivery_lock. Reuse ordinary quotas, identity checks, durable random IDs and uncertain-send handling. Original drafts must remain unchanged by queue edits.
+4. Run repository checks, all cabinet tests and worker tests. Review changes. Deploy exact tested commit, update cabinet worker without changing unrelated services. Verify health and new tool availability.
+5. Refresh the five actual conversations; prepare the eligible exact messages. Show recipients, full texts and actual schedule to the user for tool-required final confirmation. Do not send until that preview is approved.
+
+VPN prerequisite: on 2026-12-01 an isolated AmneziaWG client and authenticated Instagram-only CONNECT proxy were installed at /var/lib/outreach-instagram-egress on 213.171.10.147. Separate extra profile, no host default-route changes, no published proxy port. The web environment references its Docker DNS name. Actual web-to-provider checks returned HTTP 400 (expected without credentials); unauthenticated proxy 407, non-Instagram domain 403, VPN-down request blocked. Telegram worker was untouched.

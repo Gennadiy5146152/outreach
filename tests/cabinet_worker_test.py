@@ -551,6 +551,68 @@ class WorkerTests(unittest.IsolatedAsyncioTestCase):
                 return NS(updates=[types.UpdateMessageID(id=201,random_id=request.random_id)])
         return FakeClient()
 
+    async def followup_job(self):
+        anchor = await self.job(status='sent', message_id=100)
+        await self.db.execute("UPDATE cabinet_messages SET sent_at=now()-interval '3 days' WHERE job_id=%s", (anchor['id'],))
+        for mid, direction in ((101, 'inbound'), (102, 'outbound')):
+            await self.db.execute("""INSERT INTO cabinet_messages(owner_id,job_id,connection_id,recipient_id,telegram_message_id,direction,body,sent_at)
+                VALUES(%s,%s,%s,%s,%s,%s,'Test conversation',now()-interval '2 days')""",
+                (self.owner, anchor['id'], self.connection['id'], self.peer, mid, direction))
+        context = await (await self.db.execute('SELECT * FROM cabinet_followup_context(%s,%s,%s,%s)',
+            (self.owner, self.campaign, self.connection['id'], self.peer))).fetchone()
+        await self.db.execute("""INSERT INTO cabinet_conversation_outcomes(owner_id,campaign_id,recipient_id,status,reason,evidence_message_ids,snapshot,review_source,actor_key)
+            VALUES(%s,%s,%s,'interested','Asked for quote',ARRAY[101::bigint],%s,'agent','test')""",
+            (self.owner, self.campaign, self.peer, context['snapshot']))
+        job = await self.job()
+        await self.db.execute("""UPDATE cabinet_jobs SET followup_anchor_job_id=%s,followup_snapshot=%s,followup_inbound_message_id=101
+            WHERE id=%s""", (anchor['id'], context['snapshot'], job['id']))
+        return anchor, job
+
+    async def test_reviewed_followup_delivers_once_and_joins_existing_conversation(self):
+        anchor, job = await self.followup_job()
+        client = self.client()
+        with patch('cabinet_worker.within_window', return_value=True):
+            await self.worker.send_one(self.db, self.connection, client)
+            await self.worker.send_one(self.db, self.connection, client)
+        self.assertEqual(len(client.sent), 1)
+        self.assertEqual((await self.job_state(job))['status'], 'sent')
+        self.assertEqual(len(await self.rows()), 4)
+
+    async def test_followup_new_reply_after_queue_cancels_without_send(self):
+        anchor, job = await self.followup_job()
+        await self.db.execute("""INSERT INTO cabinet_messages(owner_id,job_id,connection_id,recipient_id,telegram_message_id,direction,body,sent_at)
+            VALUES(%s,%s,%s,%s,103,'inbound','Already answered',now())""",
+            (self.owner, anchor['id'], self.connection['id'], self.peer))
+        client = self.client()
+        with patch('cabinet_worker.within_window', return_value=True):
+            await self.worker.send_one(self.db, self.connection, client)
+        self.assertEqual(client.sent, [])
+        state = await self.job_state(job)
+        self.assertEqual((state['status'], state['error_code'], state['attempted_at']), ('cancelled', 'followup_context_changed', None))
+
+    async def test_followup_reply_during_recipient_resolution_cancels_before_rpc(self):
+        anchor, job = await self.followup_job()
+        client = self.client()
+        async def resolve(_address):
+            # A real incoming handler must commit while network resolution waits.
+            await asyncio.wait_for(self.worker.incoming(self.connection, self.event(103, text='Already decided')), timeout=1)
+            return types.InputPeerUser(user_id=self.peer, access_hash=123)
+        client.get_input_entity = resolve
+        with patch('cabinet_worker.within_window', return_value=True):
+            await self.worker.send_one(self.db, self.connection, client)
+        self.assertEqual(client.sent, [])
+        self.assertEqual((await self.job_state(job))['status'], 'cancelled')
+        self.assertTrue(any(m['telegram_message_id'] == 103 for m in await self.rows()))
+
+    async def test_followup_declined_after_queue_cancels_without_send(self):
+        anchor, job = await self.followup_job()
+        await self.db.execute("UPDATE cabinet_conversation_outcomes SET status='declined' WHERE owner_id=%s", (self.owner,))
+        client = self.client()
+        with patch('cabinet_worker.within_window', return_value=True):
+            await self.worker.send_one(self.db, self.connection, client)
+        self.assertEqual(client.sent, [])
+        self.assertEqual((await self.job_state(job))['status'], 'cancelled')
+
     async def test_exact_approved_body_sent_once_with_stable_id_and_saved_outbound(self):
         job = await self.job()
         client = self.client()

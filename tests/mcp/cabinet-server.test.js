@@ -285,3 +285,14 @@ test('all response analytics and media metadata are read scoped, without calenda
   assert.deepEqual(calls,[`/api/cabinet/campaigns/${campaign_id}/response-analytics`,`/api/cabinet/campaigns/${campaign_id}/response-schedule`,`/api/cabinet/campaigns/${campaign_id}/media`]);
  });
 });
+
+test('follow-up tools require owner-wide read+draft+send and preserve strict exact preview inputs',async()=>{
+ for(const [scopes,allCampaigns] of [[["outreach:send","outreach:draft"],true],[["outreach:read","outreach:send"],true],[["outreach:read","outreach:draft","outreach:send"],false]])await session(scopes,async c=>assert.equal((await c.listTools()).tools.some(t=>t.name==='telegram_followup_prepare'),false),{allCampaigns});
+ await session(['outreach:read','outreach:draft','outreach:send'],async(c,calls)=>{
+  const input={campaign_id:'00000000-0000-4000-8000-000000000001',prioritize_today:true,items:[{job_id:'00000000-0000-4000-8000-000000000002',expected_snapshot:'a'.repeat(32),body:'Точный текст\n\nНовая строка.'}]};
+  for(const bad of [{...input,owner_id:'untrusted'},{...input,items:[...input.items,...input.items]},{...input,items:[{...input.items[0],address:'https://t.me/other_person'}]}])assert.equal((await c.callTool({name:'telegram_followup_prepare',arguments:bad})).isError,true);
+  assert.equal(calls.length,0);await c.callTool({name:'telegram_followup_prepare',arguments:input});
+  const{campaign_id,...body}=input;assert.deepEqual(calls,[{path:`/api/cabinet/campaigns/${campaign_id}/followup/prepare`,input:body}]);
+  assert.equal((await c.callTool({name:'telegram_followup_execute',arguments:{confirmation_token:'plan_123456789012345678901234567890',confirm:false}})).isError,true);
+ },{allCampaigns:true});
+});
