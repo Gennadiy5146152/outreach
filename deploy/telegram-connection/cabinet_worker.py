@@ -139,22 +139,30 @@ class CabinetWorker:
                               connection_retries=1, request_retries=0, flood_sleep_threshold=0)
 
     @asynccontextmanager
-    async def delivery_lock(self, db, owner_id, connection_id):
+    async def delivery_lock(self, db, owner_id, connection_id, hold_replies=True):
         await db.execute("SELECT pg_advisory_lock_shared(hashtext('outreach_delivery_control'))")
         try:
             await db.execute("SELECT pg_advisory_lock(hashtext(%s))", ("cabinet:" + str(owner_id),))
             try:
-                # Incoming events can arrive before SendMessage returns. Let them wait
-                # for the receipt rather than discard them or attach to an older job.
-                await db.execute("SELECT pg_advisory_lock(hashtext(%s))", ("cabinet-replies:" + str(connection_id),))
-                try:
+                if hold_replies:
+                    async with self.replies_lock(db, connection_id):
+                        yield
+                else:
                     yield
-                finally:
-                    await db.execute("SELECT pg_advisory_unlock(hashtext(%s))", ("cabinet-replies:" + str(connection_id),))
             finally:
                 await db.execute("SELECT pg_advisory_unlock(hashtext(%s))", ("cabinet:" + str(owner_id),))
         finally:
             await db.execute("SELECT pg_advisory_unlock_shared(hashtext('outreach_delivery_control'))")
+
+    @asynccontextmanager
+    async def replies_lock(self, db, connection_id):
+        # Incoming events received during recipient resolution can persist before
+        # the final snapshot check. During SendMessage they wait for its receipt.
+        await db.execute("SELECT pg_advisory_lock(hashtext(%s))", ("cabinet-replies:" + str(connection_id),))
+        try:
+            yield
+        finally:
+            await db.execute("SELECT pg_advisory_unlock(hashtext(%s))", ("cabinet-replies:" + str(connection_id),))
 
     async def state(self, db, row):
         return await (await db.execute("""SELECT c.*,a.active FROM cabinet_connections c
@@ -444,10 +452,22 @@ class CabinetWorker:
         await db.execute("UPDATE cabinet_jobs SET status='failed',error_code=%s,completed_at=now() WHERE id=%s AND status='queued'",
                          (code, job["id"]))
 
+    async def followup_current(self, db, job):
+        if job.get('followup_anchor_job_id') is None:
+            return True
+        valid = await (await db.execute("""SELECT cabinet_followup_allowed(%s,%s,%s,%s,%s,%s,%s,clock_timestamp()) allowed""",
+            (job['owner_id'], job['campaign_id'], job['connection_id'], job['recipient_id'],
+             job['followup_anchor_job_id'], job['followup_snapshot'], job['followup_inbound_message_id']))).fetchone()
+        if valid and valid['allowed']:
+            return True
+        await db.execute("""UPDATE cabinet_jobs SET status='cancelled',error_code='followup_context_changed',completed_at=now()
+            WHERE id=%s AND status='queued'""", (job['id'],))
+        return False
+
     async def send_one(self, db, row, client):
         if not self.enabled or not await rpc_allowed(db,row['id']):
             return
-        async with self.delivery_lock(db, row["owner_id"], row['id']):
+        async with self.delivery_lock(db, row["owner_id"], row['id'], hold_replies=False):
             # Expiry also releases paused/stopped jobs, which the delivery query excludes.
             local = datetime.now(UTC).astimezone(MSK)
             await db.execute("""UPDATE cabinet_jobs SET status='cancelled',error_code='one_off_window_expired',completed_at=now()
@@ -456,6 +476,8 @@ class CabinetWorker:
                 (row["id"], local.date(), local.date(), local.time()))
             job = await self.pending_job(db, row)
             if not job or not await self.check_delivery_window(db, job):
+                return
+            if not await self.followup_current(db, job):
                 return
             if not await self.quota_available(db, row, job):
                 return
@@ -480,43 +502,47 @@ class CabinetWorker:
                     raise
                 await self.fail_queued_job(db, job, "telegram_source_unavailable")
                 return
-            # The proof awaits network RPCs. Re-read all delivery controls before attempting.
-            current = await self.pending_job(db, row, job["id"])
-            bound = ("address", "recipient_id", "recipient_source", "body", "random_id",
-                     "sender_user_id", "sender_expected_username", "sender_username")
-            if not self.enabled or not current or any(current.get(key) != job.get(key) for key in bound):
-                return
-            job = current
-            if not await self.check_delivery_window(db, job) or not await self.quota_available(db, row, job):
-                return
-            if not await rpc_allowed(db,row['id']):
-                return
-            # Commit attempt before the RPC. Restart/timeout never blindly re-sends it.
-            attempt = await db.execute("UPDATE cabinet_jobs SET status='sending',attempted_at=now() WHERE id=%s AND status='queued'", (job["id"],))
-            if attempt.rowcount != 1:
-                return
-            try:
-                result = await asyncio.wait_for(client(functions.messages.SendMessageRequest(
-                    peer=peer, message=job["body"], random_id=job["random_id"], no_webpage=True)), timeout=35)
-                message_id = message_id_from_result(result, job["random_id"])
-                if not message_id:
-                    raise RuntimeError("telegram_delivery_uncertain")
-                sent_at, timestamp_source = message_date_from_result(result, message_id)
-                async with db.transaction():
-                    await db.execute("UPDATE cabinet_jobs SET status='sent',completed_at=now(),telegram_message_id=%s WHERE id=%s AND status='sending'", (message_id, job["id"]))
-                    await db.execute("""INSERT INTO cabinet_messages(owner_id,job_id,connection_id,recipient_id,
-                        telegram_message_id,direction,body,sent_at,timestamp_source,media_checked_at)
-                        VALUES(%s,%s,%s,%s,%s,'outbound',%s,%s,%s,now())
-                        ON CONFLICT(connection_id,telegram_message_id) DO NOTHING""",
-                        (row["owner_id"], job["id"], row["id"], job["recipient_id"], message_id, job["body"],sent_at,timestamp_source))
-            except (errors.FloodWaitError, errors.PeerFloodError):
-                await db.execute("UPDATE cabinet_jobs SET status='failed',error_code='telegram_rate_limit',completed_at=now() WHERE id=%s", (job["id"],))
-                await self.pause(db, row, "telegram_rate_limit")
-            except (errors.UserPrivacyRestrictedError, errors.UserIsBlockedError, errors.ChatWriteForbiddenError):
-                await db.execute("UPDATE cabinet_jobs SET status='failed',error_code='telegram_recipient_unavailable',completed_at=now() WHERE id=%s", (job["id"],))
-            except Exception:
-                await db.execute("UPDATE cabinet_jobs SET status='uncertain',error_code='telegram_delivery_uncertain',completed_at=now() WHERE id=%s", (job["id"],))
-                await self.pause(db, row, "telegram_delivery_uncertain")
+            async with self.replies_lock(db, row['id']):
+                # The proof awaits network RPCs. Re-read all delivery controls before attempting.
+                current = await self.pending_job(db, row, job["id"])
+                bound = ("address", "recipient_id", "recipient_source", "body", "random_id",
+                         "sender_user_id", "sender_expected_username", "sender_username",
+                         "followup_anchor_job_id", "followup_snapshot", "followup_inbound_message_id")
+                if not self.enabled or not current or any(current.get(key) != job.get(key) for key in bound):
+                    return
+                job = current
+                if not await self.check_delivery_window(db, job) or not await self.quota_available(db, row, job):
+                    return
+                if not await rpc_allowed(db,row['id']):
+                    return
+                if not await self.followup_current(db, job):
+                    return
+                # Commit attempt before the RPC. Restart/timeout never blindly re-sends it.
+                attempt = await db.execute("UPDATE cabinet_jobs SET status='sending',attempted_at=now() WHERE id=%s AND status='queued'", (job["id"],))
+                if attempt.rowcount != 1:
+                    return
+                try:
+                    result = await asyncio.wait_for(client(functions.messages.SendMessageRequest(
+                        peer=peer, message=job["body"], random_id=job["random_id"], no_webpage=True)), timeout=35)
+                    message_id = message_id_from_result(result, job["random_id"])
+                    if not message_id:
+                        raise RuntimeError("telegram_delivery_uncertain")
+                    sent_at, timestamp_source = message_date_from_result(result, message_id)
+                    async with db.transaction():
+                        await db.execute("UPDATE cabinet_jobs SET status='sent',completed_at=now(),telegram_message_id=%s WHERE id=%s AND status='sending'", (message_id, job["id"]))
+                        await db.execute("""INSERT INTO cabinet_messages(owner_id,job_id,connection_id,recipient_id,
+                            telegram_message_id,direction,body,sent_at,timestamp_source,media_checked_at)
+                            VALUES(%s,%s,%s,%s,%s,'outbound',%s,%s,%s,now())
+                            ON CONFLICT(connection_id,telegram_message_id) DO NOTHING""",
+                            (row["owner_id"], job["id"], row["id"], job["recipient_id"], message_id, job["body"],sent_at,timestamp_source))
+                except (errors.FloodWaitError, errors.PeerFloodError):
+                    await db.execute("UPDATE cabinet_jobs SET status='failed',error_code='telegram_rate_limit',completed_at=now() WHERE id=%s", (job["id"],))
+                    await self.pause(db, row, "telegram_rate_limit")
+                except (errors.UserPrivacyRestrictedError, errors.UserIsBlockedError, errors.ChatWriteForbiddenError):
+                    await db.execute("UPDATE cabinet_jobs SET status='failed',error_code='telegram_recipient_unavailable',completed_at=now() WHERE id=%s", (job["id"],))
+                except Exception:
+                    await db.execute("UPDATE cabinet_jobs SET status='uncertain',error_code='telegram_delivery_uncertain',completed_at=now() WHERE id=%s", (job["id"],))
+                    await self.pause(db, row, "telegram_delivery_uncertain")
 
     async def connection(self, row):
         client, media_task = None, None

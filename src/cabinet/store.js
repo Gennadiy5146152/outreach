@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import {createCabinetAnalytics} from './analytics.js';
 import {createResponseAnalytics} from './response-analytics.js';
 import {createCabinetMedia} from './media.js';
+import {createFollowupDelivery} from './followup-delivery.js';
 import {
   assertScope,
   ownerOnly,
@@ -1095,7 +1096,7 @@ export function createCabinetStore({
       [p.owner_id, c.id, items.map(i => i.job_id)],
     )).rows;
     const eligible = rows.length === items.length && rows.every(({job,draft}) =>
-      job.status === "queued" && job.connection_id === c.connection_id &&
+      job.status === "queued" && !job.followup_anchor_job_id && job.connection_id === c.connection_id &&
       job.address === draft.address && String(job.recipient_id) === String(draft.recipient_id) &&
       stableJson(job.recipient_source) === stableJson(draft.recipient_source)) &&
       new Set(rows.map(r => r.draft.id)).size === rows.length;
@@ -1211,6 +1212,7 @@ export function createCabinetStore({
     ).rows;
   }
   return {
+    ...createFollowupDelivery({campaign,ownerTransaction,scheduleJobs,now,sendEnabled,audit}),
     ...createCabinetAnalytics({query,campaign,ownerTransaction}),
     ...createResponseAnalytics({query,campaign,ownerTransaction,now}),
     ...createCabinetMedia({query,campaign,mediaDir}),

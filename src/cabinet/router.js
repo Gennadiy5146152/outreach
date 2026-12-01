@@ -368,6 +368,14 @@ export function createCabinet({
     run(async (req, res) => res.json(await store.executeOneOff(req.cabinet, req.body))),
   );
   router.post(
+    "/campaigns/:id/followup/prepare",
+    run(async (req, res) => res.json(await store.prepareFollowup(req.cabinet, req.params.id, req.body))),
+  );
+  router.post(
+    "/followup/execute",
+    run(async (req, res) => res.json(await store.executeFollowup(req.cabinet, req.body))),
+  );
+  router.post(
     "/campaigns/:id/queue-edit/prepare",
     run(async (req, res) => res.json(await store.prepareQueueEdit(req.cabinet, req.params.id, req.body))),
   );

@@ -183,6 +183,14 @@ export function createCabinetMcpServer({ client, scopes = [], allCampaigns = fal
     ({campaign_id,...query})=>client.get(`/api/cabinet/campaigns/${campaign_id}/followups`,{query}));
   if(scopes.includes('outreach:read')&&scopes.includes('outreach:draft'))register('outreach_outcome_update','Сохранить оценку результата по актуальному snapshot и точным message ID этой переписки. Просьба о цене означает interested, не booked. Запись требует явного подтверждения и доказательств обеих сторон. Меняет только статистику, не отправляет и не останавливает сообщения.',campaign.extend({job_id:id,status:z.enum(['interested','later','declined','not_target','needs_review','booked']),reason:z.string().trim().min(3).max(1000),expected_snapshot:z.string().regex(/^[a-f0-9]{32}$/),evidence_message_ids:z.array(z.string().regex(/^[1-9]\d{0,18}$/)).min(1).max(20)}).strict(),'outreach:draft',false,
     ({campaign_id,job_id,...body})=>client.patch(`/api/cabinet/campaigns/${campaign_id}/reviews/${job_id}`,body));
+  if (allCampaigns === true && ['outreach:read','outreach:send','outreach:draft'].every(s=>scopes.includes(s))) {
+    register('telegram_followup_prepare',
+      'Подготовить повторное сообщение в существующем заинтересованном диалоге. Только актуальная проверенная переписка с ответом клиента и предложением не позднее вчерашнего дня. Холодные дубли запрещены. Сохраняет лимит и окно; покажите полный план, тексты и даты и запросите явное подтверждение.',
+      campaign.extend({prioritize_today:z.boolean().optional().describe('Занять существующие сегодняшние слоты холодных сообщений; все переносы в конец очереди показываются в плане и требуют одобрения.'),items:z.array(z.object({job_id:id,expected_snapshot:z.string().regex(/^[a-f0-9]{32}$/),body:z.string().min(1).max(4000).refine(s=>s.trim().length>0)}).strict()).min(1).max(20).refine(items=>new Set(items.map(i=>i.job_id.toLowerCase())).size===items.length)}).strict(),
+      null,false,({campaign_id,...body})=>client.post(`/api/cabinet/campaigns/${campaign_id}/followup/prepare`,body));
+    register('telegram_followup_execute','Запустить только показанный и явно одобренный человеком план повторных сообщений. При новых ответах, остановке или изменении очереди план отклоняется. Повторная проверка выполняется перед доставкой.',
+      z.object({confirmation_token:z.string().min(20).max(200),confirm:z.literal(true)}).strict(),null,false,input=>client.post('/api/cabinet/followup/execute',input));
+  }
   if (scopes.includes("outreach:send") && scopes.includes("outreach:draft")) {
     register(
       "telegram_queue_edit_prepare",
