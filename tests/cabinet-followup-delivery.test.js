@@ -62,6 +62,8 @@ test('reviewed follow-up is exact, owner scoped, single use, fresh and preserves
   const slot=new Date(now.getTime()+600000).toISOString();
   await query("INSERT INTO cabinet_drafts(id,owner_id,campaign_id,address,recipient_id,body,permission_kind,permission_evidence) VALUES($1,$2,$3,'https://t.me/cold_client',$4,'Cold text','consent','Fixture consent')",[otherDraft,f.owner,f.camp,otherRid]);
   await query("INSERT INTO cabinet_jobs(id,owner_id,draft_id,campaign_id,connection_id,address,recipient_id,body,random_id,scheduled_at) VALUES($1,$2,$3,$4,$5,'https://t.me/cold_client',$6,'Cold text',$7,$8)",[otherJob,f.owner,otherDraft,f.camp,f.conn,otherRid,String(BigInt(otherRid)+1n),slot]);
+  const localDay=d=>new Date(new Date(d).getTime()+10800000).toISOString().slice(0,10);
+  if(localDay(slot)!==localDay(now)){await assert.rejects(s.prepareFollowup(f.p,f.camp,{...f.input,prioritize_today:true}),/followup_priority_capacity/);return;}
   const plan=await s.prepareFollowup(f.p,f.camp,{...f.input,prioritize_today:true});
   assert.equal(plan.preview.items[0].scheduled_at,slot);assert.equal(plan.preview.rescheduled.length,1);
   assert.equal(plan.preview.rescheduled[0].job_id,otherJob);assert.equal(plan.preview.rescheduled[0].body,'Cold text');
