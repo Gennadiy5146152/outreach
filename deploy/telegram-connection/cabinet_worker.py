@@ -20,6 +20,7 @@ from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from telethon import TelegramClient, events, errors, functions, types
 from telethon.sessions import SQLiteSession
 from cabinet_media import MediaArchive, enqueue_message, rpc_allowed
+from cabinet_demand import AccountClient, AccountGate, DemandWatch, LocalBackoff, Store, target as demand_target
 
 logging.getLogger("telethon").setLevel(logging.CRITICAL)
 MSK = timezone(timedelta(hours=3))
@@ -134,7 +135,7 @@ class CabinetWorker:
 
     def client(self, path, catch_up=False, receive_updates=True):
         session = str(path) if receive_updates else RecoverySession(str(path))
-        return TelegramClient(session, self.api_id, self.api_hash, catch_up=catch_up,
+        return AccountClient(session, self.api_id, self.api_hash, catch_up=catch_up,
                               receive_updates=receive_updates, sequential_updates=True,
                               connection_retries=1, request_retries=0, flood_sleep_threshold=0)
 
@@ -490,6 +491,8 @@ class CabinetWorker:
                     peer = await asyncio.wait_for(client.get_input_entity(job["address"].rsplit('/', 1)[-1]), timeout=20)
                     if not isinstance(peer, types.InputPeerUser) or peer.user_id != job["recipient_id"]:
                         raise ValueError("telegram_recipient_changed")
+            except LocalBackoff:
+                return
             except (errors.FloodWaitError, errors.PeerFloodError):
                 await self.fail_queued_job(db, job, "telegram_rate_limit")
                 await self.pause(db, row, "telegram_rate_limit")
@@ -535,6 +538,9 @@ class CabinetWorker:
                             VALUES(%s,%s,%s,%s,%s,'outbound',%s,%s,%s,now())
                             ON CONFLICT(connection_id,telegram_message_id) DO NOTHING""",
                             (row["owner_id"], job["id"], row["id"], job["recipient_id"], message_id, job["body"],sent_at,timestamp_source))
+                except LocalBackoff:
+                    # The gate rejected the RPC before transport, so no send was attempted.
+                    await db.execute("UPDATE cabinet_jobs SET status='queued',attempted_at=NULL WHERE id=%s AND status='sending'", (job['id'],))
                 except (errors.FloodWaitError, errors.PeerFloodError):
                     await db.execute("UPDATE cabinet_jobs SET status='failed',error_code='telegram_rate_limit',completed_at=now() WHERE id=%s", (job["id"],))
                     await self.pause(db, row, "telegram_rate_limit")
@@ -545,12 +551,15 @@ class CabinetWorker:
                     await self.pause(db, row, "telegram_delivery_uncertain")
 
     async def connection(self, row):
-        client, media_task = None, None
+        client, media_task, demand_task = None, None, None
         async with await self.db() as db:
             locked = await (await db.execute("SELECT pg_try_advisory_lock(hashtext(%s)) locked", ("cabinet-connection:" + str(row["id"]),))).fetchone()
             if not locked["locked"]:
                 return
             try:
+                gate = AccountGate(Store(self.root / 'demand-watch')) if demand_target(row) else None
+                if gate and not gate.allowed():
+                    return
                 await db.execute("UPDATE cabinet_jobs SET status='uncertain',error_code='worker_restarted',completed_at=now() WHERE connection_id=%s AND status='sending'", (row["id"],))
                 path = private_session_path(self.root, row["id"], row["generation"])
                 # Old generations are revoked on Telegram as well as deleted locally.
@@ -576,6 +585,8 @@ class CabinetWorker:
                         path.unlink(missing_ok=True)
                     return
                 client = self.client(path, catch_up=True)
+                if gate:
+                    client.account_gate = gate
                 client.add_event_handler(lambda event: self.incoming(row, event), events.NewMessage())
                 await asyncio.wait_for(client.connect(), 20)
                 if row["status"] == "connected":
@@ -589,19 +600,27 @@ class CabinetWorker:
                 # Recover scoped correspondence from Telegram's update state, without inbox/history scans.
                 await client.catch_up()
                 media_task = asyncio.create_task(MediaArchive(self).run(row,client))
+                if gate:
+                    demand_task = asyncio.create_task(DemandWatch(self, row, client, gate.store).run())
                 while not self.stopping.is_set():
                     current = await self.state(db, row)
                     if not current or not current["active"] or current["generation"] != row["generation"] or current["status"] != "connected":
                         break
                     await self.update(db, row, "connected", heartbeat_at=datetime.now(UTC))
-                    await self.send_one(db, row, client)
+                    if not gate or gate.allowed():
+                        await self.send_one(db, row, client)
                     await asyncio.sleep(2)
             except asyncio.CancelledError:
                 raise
+            except LocalBackoff:
+                pass
             except Exception:
                 # Never log exception text: Telegram errors can contain identifiers and RPC parameters.
                 await self.update(db, row, "error", qr_svg=None, password_cipher=None, error_code="telegram_connection_failed")
             finally:
+                if demand_task is not None:
+                    demand_task.cancel()
+                    await asyncio.gather(demand_task,return_exceptions=True)
                 if media_task is not None:
                     media_task.cancel()
                     await asyncio.gather(media_task,return_exceptions=True)

@@ -10,6 +10,7 @@ from datetime import datetime, timedelta, timezone
 from uuid import UUID, uuid4
 
 from telethon import errors, types
+from demand_core import AccountBackoff
 
 UTC = timezone.utc
 MIMES = {'audio/ogg':'ogg', 'audio/opus':'ogg', 'audio/mpeg':'mp3', 'audio/mp4':'m4a',
@@ -173,6 +174,9 @@ class MediaArchive:
             pass
 
     async def run_once(self, row, client):
+        gate = getattr(client, 'account_gate', None)
+        if gate is not None and not gate.allowed():
+            return False
         async with await self.worker.db() as db:
             lock = await (await db.execute("SELECT pg_try_advisory_lock(hashtext('cabinet-media-download')) AS acquired")).fetchone()
             if not lock['acquired']:
@@ -267,6 +271,8 @@ class MediaArchive:
             await self.finish(db,row,item,final,digest.hexdigest(),part=part)
         except MediaDeferred as exc:
             await self.defer(db,item,exc.status,exc.code,failed_attempt=exc.code=='media_size_mismatch',seconds=300)
+        except AccountBackoff:
+            await self.defer(db,item,'queued','telegram_rate_limit',seconds=60)
         except errors.FloodWaitError as exc:
             await block_rpc(db,row['id'],exc.seconds)
             await self.defer(db,item,'queued','telegram_rate_limit',seconds=exc.seconds)

@@ -578,6 +578,20 @@ class WorkerTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.job_state(job))['status'], 'sent')
         self.assertEqual(len(await self.rows()), 4)
 
+    async def test_local_account_backoff_before_transport_preserves_queued_followup(self):
+        from cabinet_demand import LocalBackoff
+        _, job = await self.followup_job()
+        client = self.client(exception=LocalBackoff('wait'))
+        with patch('cabinet_worker.within_window', return_value=True):
+            await self.worker.send_one(self.db, self.connection, client)
+        saved = await self.job_state(job)
+        self.assertEqual(saved['status'], 'queued')
+        self.assertIsNone(saved['attempted_at'])
+        delivery = await (await self.db.execute('SELECT telegram_message_id FROM cabinet_jobs WHERE id=%s', (job['id'],))).fetchone()
+        self.assertIsNone(delivery['telegram_message_id'])
+        current = await self.worker.state(self.db, self.connection)
+        self.assertEqual(current['status'], 'connected')
+
     async def test_followup_new_reply_after_queue_cancels_without_send(self):
         anchor, job = await self.followup_job()
         await self.db.execute("""INSERT INTO cabinet_messages(owner_id,job_id,connection_id,recipient_id,telegram_message_id,direction,body,sent_at)

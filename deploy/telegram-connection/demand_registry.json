@@ -1,0 +1,1531 @@
+{
+  "scope": "Explicitly discovered public automotive groups; each must be reverified as public megagroup before reading; no joining, private chats or arbitrary destinations.",
+  "groups": [
+    {
+      "id": 2195627940,
+      "username": "chat_lixiangy",
+      "title": "Lixiang club| Владельцы",
+      "aliases": [
+        "chat_lixiangy"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-moregroups-geo.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/new-groups-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/profile-roster.jsonl"
+      ]
+    },
+    {
+      "id": 1631508839,
+      "username": "clclixiang",
+      "title": "LiXiang L6/L7/L8/L9 запчасти и аксессуары ⚙🛠️🇨🇳",
+      "aliases": [
+        "clclixiang"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl"
+      ]
+    },
+    {
+      "id": 2122910626,
+      "username": "li_clubs",
+      "title": "Li L6 L7 L9 Lixiang 🇷🇺",
+      "aliases": [
+        "li_clubs"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl"
+      ]
+    },
+    {
+      "id": 1543159105,
+      "username": "liauto",
+      "title": "Lixiang Russia",
+      "aliases": [
+        "liauto"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/liauto-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-exact-wrap-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-addresses.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-search.jsonl"
+      ]
+    },
+    {
+      "id": 2224319991,
+      "username": "LiAuto_L6",
+      "title": "Lixiang L6 ЧАТ",
+      "aliases": [
+        "LiAuto_L6"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl"
+      ]
+    },
+    {
+      "id": 1943033835,
+      "username": "liauto_moscow",
+      "title": "Lixiang (Li Auto) - Лисянг Москва",
+      "aliases": [
+        "liauto_moscow"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-citygroup-deep-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-public-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/public-search.jsonl"
+      ]
+    },
+    {
+      "id": 1758860090,
+      "username": "Liautochat",
+      "title": "Li Auto",
+      "aliases": [
+        "Liautochat"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/public-search.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages.jsonl"
+      ]
+    },
+    {
+      "id": 1594496200,
+      "username": "lixiang_clubru",
+      "title": "Lixiang Li L7 L9",
+      "aliases": [
+        "lixiang_clubru"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-exact-wrap-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-addresses.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/new-groups-search.jsonl"
+      ]
+    },
+    {
+      "id": 2190021411,
+      "username": "lixiang_l6_club",
+      "title": "Lixiang L6 / Club LI L6",
+      "aliases": [
+        "lixiang_l6_club"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl"
+      ]
+    },
+    {
+      "id": 1946469786,
+      "username": "lixiang_liautorussia",
+      "title": "Lixiang чат",
+      "aliases": [
+        "lixiang_liautorussia"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-addresses.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/new-groups-search.jsonl"
+      ]
+    },
+    {
+      "id": 1863472286,
+      "username": "lixiang_zeekr_voyah_avatr",
+      "title": "ChineseCarClub",
+      "aliases": [
+        "lixiang_zeekr_voyah_avatr"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-moregroups-geo.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/new-groups-search.jsonl"
+      ]
+    },
+    {
+      "id": 2014030867,
+      "username": "lixiangauto_ru",
+      "title": "Lixiang Club",
+      "aliases": [
+        "lixiangauto_ru"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-addresses.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/new-groups-search.jsonl"
+      ]
+    },
+    {
+      "id": 3062152663,
+      "username": "LixiangAutoRuss",
+      "title": "Lixiang Chat Russia",
+      "aliases": [
+        "LixiangAutoRuss"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl"
+      ]
+    },
+    {
+      "id": 1828160178,
+      "username": "lixiangautorussia",
+      "title": "Lixiang (Li Auto) в РФ и СНГ",
+      "aliases": [
+        "lixiangautorussia"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-exact-wrap-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-addresses-full.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-addresses.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/public-search-deep.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/public-search.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-3.jsonl"
+      ]
+    },
+    {
+      "id": 1225308908,
+      "username": "LixiangLi6",
+      "title": "Lixiang L6 / Li Club",
+      "aliases": [
+        "LixiangLi6"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-moregroups-geo.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/new-groups-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/profile-roster.jsonl"
+      ]
+    },
+    {
+      "id": 1962766941,
+      "username": "AITO_club",
+      "aliases": [
+        "AITO_club"
+      ],
+      "title": "AITO M5 M7 M9 Club Chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: aito_club"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:17:06+00:00",
+      "sampled_messages": 93,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1727986396,
+      "username": "aitochat",
+      "aliases": [
+        "aitochat"
+      ],
+      "title": "Aito Chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: aitochat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-26T09:39:32+00:00",
+      "sampled_messages": 74,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1750111511,
+      "username": "AvatrClub",
+      "aliases": [
+        "AvatrClub"
+      ],
+      "title": "Avatr Club Chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: avatrclub"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:27:44+00:00",
+      "sampled_messages": 95,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1824314245,
+      "username": "avatrEV",
+      "aliases": [
+        "avatrEV"
+      ],
+      "title": "Avatr Chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: avatrev"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:02:09+00:00",
+      "sampled_messages": 53,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1841755130,
+      "username": "denzachat",
+      "aliases": [
+        "denzachat"
+      ],
+      "title": "Denza chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: denzachat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-23T09:54:17+00:00",
+      "sampled_messages": 81,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1907952513,
+      "username": "DenzaClub",
+      "aliases": [
+        "DenzaClub"
+      ],
+      "title": "Denza Club Chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: denzaclub"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:01:27+00:00",
+      "sampled_messages": 97,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1966412465,
+      "username": "exlantixclub",
+      "title": "Esteo Exlantix Club Chat",
+      "aliases": [
+        "exlantixclub"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-3.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages.jsonl"
+      ]
+    },
+    {
+      "id": 1856045281,
+      "username": "FangChengBaoClub",
+      "aliases": [
+        "FangChengBaoClub"
+      ],
+      "title": "BYD Leopard Club Chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: fangchengbaoclub"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:30:03+00:00",
+      "sampled_messages": 89,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1201060121,
+      "username": "lynkco09",
+      "aliases": [
+        "lynkco09"
+      ],
+      "title": "Lynk & Co Россия",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: lynkco09"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:32:03+00:00",
+      "sampled_messages": 90,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2764682095,
+      "username": "MoscowZeekr",
+      "title": "Zeekr Москва",
+      "aliases": [
+        "MoscowZeekr"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 2353895845,
+      "username": "SERESclub",
+      "aliases": [
+        "SERESclub"
+      ],
+      "title": "SERES Club Chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: seresclub"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T09:33:03+00:00",
+      "sampled_messages": 96,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1718152511,
+      "username": "YangwangClub",
+      "aliases": [
+        "YangwangClub"
+      ],
+      "title": "BYD Yangwang Club Chat",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: yangwangclub"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:30:22+00:00",
+      "sampled_messages": 53,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1673077839,
+      "username": "zeekrclub",
+      "title": "ZEEKR club",
+      "aliases": [
+        "zeekrclub"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-3.jsonl"
+      ]
+    },
+    {
+      "id": 1808105720,
+      "username": "zeekrclub_tech",
+      "title": "ZEEKR club – Техчат",
+      "aliases": [
+        "zeekrclub_tech"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl"
+      ]
+    },
+    {
+      "id": 2203329689,
+      "username": "zeekrrf",
+      "aliases": [
+        "zeekrrf"
+      ],
+      "title": "ZEEKR 9X / 8X Россия Чат",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: zeekrrf"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T09:43:27+00:00",
+      "sampled_messages": 98,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1996551875,
+      "username": "carmodapps",
+      "title": "CarModApps - магазин приложений для авто",
+      "aliases": [
+        "carmodapps"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-inspection.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-addresses.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-geo-search.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/new-groups-search.jsonl"
+      ]
+    },
+    {
+      "id": 1883441745,
+      "username": "geely_monjaro_club",
+      "aliases": [
+        "geely_monjaro_club"
+      ],
+      "title": "Geely Monjaro Club // Джили Монжаро Клуб",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: geely_monjaro_club"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:13:59+00:00",
+      "sampled_messages": 100,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1552428237,
+      "username": "geely_monjaroclub",
+      "aliases": [
+        "geely_monjaroclub"
+      ],
+      "title": "GEELY Monjaro",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: geely_monjaroclub"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:21:43+00:00",
+      "sampled_messages": 99,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 3281118354,
+      "username": "Monjaro2026",
+      "aliases": [
+        "Monjaro2026"
+      ],
+      "title": "Geely Monjaro 2026 NEW",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: monjaro2026"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:00:19+00:00",
+      "sampled_messages": 81,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1745106359,
+      "username": "tank300_chat",
+      "aliases": [
+        "tank300_chat"
+      ],
+      "title": "TANK 300",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank300_chat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:27:01+00:00",
+      "sampled_messages": 86,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1134968106,
+      "username": "tank300_club",
+      "aliases": [
+        "tank300_club"
+      ],
+      "title": "🚩TANK 300",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank300_club"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-26T13:01:53+00:00",
+      "sampled_messages": 82,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1888001943,
+      "username": "tank300russia",
+      "aliases": [
+        "tank300russia"
+      ],
+      "title": "ТАНК 300/TANK 300 🇨🇳🇷🇺",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank300russia"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T06:57:28+00:00",
+      "sampled_messages": 98,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2077421002,
+      "username": "tank300russiaclub",
+      "aliases": [
+        "tank300russiaclub"
+      ],
+      "title": "TANK 300 RUSSIA CLUB🇷🇺",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank300russiaclub"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:29:38+00:00",
+      "sampled_messages": 96,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1627626539,
+      "username": "tank400_club",
+      "aliases": [
+        "tank400_club"
+      ],
+      "title": "🚩TANK 400 🇷🇺",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank400_club"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T06:46:56+00:00",
+      "sampled_messages": 92,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2284984881,
+      "username": "tank400clubru",
+      "aliases": [
+        "tank400clubru"
+      ],
+      "title": "TANK 400",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank400clubru"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T09:42:33+00:00",
+      "sampled_messages": 95,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1657466064,
+      "username": "tank500_chat",
+      "aliases": [
+        "tank500_chat"
+      ],
+      "title": "TANK 500",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank500_chat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:07:36+00:00",
+      "sampled_messages": 98,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1432572701,
+      "username": "tank500_club",
+      "aliases": [
+        "tank500_club"
+      ],
+      "title": "🚩TANK 500 🇷🇺",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank500_club"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-26T16:54:07+00:00",
+      "sampled_messages": 81,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1895234070,
+      "username": "Tank_300",
+      "aliases": [
+        "Tank_300"
+      ],
+      "title": "TANK 300 | Танк 300 🇷🇺",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank_300"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:25:55+00:00",
+      "sampled_messages": 84,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1676945733,
+      "username": "tank_club",
+      "aliases": [
+        "tank_club"
+      ],
+      "title": "🚩TANK 700 🇷🇺",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: tank_club"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-26T21:41:39+00:00",
+      "sampled_messages": 91,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2101275798,
+      "username": "audi_msk_club",
+      "title": "Audi Чат - Москва",
+      "aliases": [
+        "audi_msk_club"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages.jsonl"
+      ]
+    },
+    {
+      "id": 1988080978,
+      "username": "audiEV",
+      "aliases": [
+        "audiEV"
+      ],
+      "title": "Audi e-tron Club ⚡️🚙Чат для обсуждения электромобилей Audi",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: audiev"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-25T03:45:40+00:00",
+      "sampled_messages": 95,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1479310407,
+      "username": "bmw_x5_chat",
+      "title": "BMW X5",
+      "aliases": [
+        "bmw_x5_chat"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl"
+      ]
+    },
+    {
+      "id": 3499336606,
+      "username": "bmwclubbim",
+      "aliases": [
+        "bmwclubbim"
+      ],
+      "title": "BIMMER CLUB",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: bmwclubbim"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T09:06:54+00:00",
+      "sampled_messages": 89,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1518418226,
+      "username": "bmwg20club",
+      "title": "BMW 3 G20 Чат",
+      "aliases": [
+        "bmwg20club"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-3.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages.jsonl"
+      ]
+    },
+    {
+      "id": 1997224604,
+      "username": "LexusESchat",
+      "aliases": [
+        "LexusESchat"
+      ],
+      "title": "Lexus ES Club",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: lexuseschat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T09:33:01+00:00",
+      "sampled_messages": 97,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1100787514,
+      "username": "mercedesclubrussia",
+      "aliases": [
+        "mercedesclubrussia"
+      ],
+      "title": "Mercedes-Benz",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: mercedesclubrussia"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T08:55:27+00:00",
+      "sampled_messages": 46,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1328013158,
+      "username": "MercedesLabChat",
+      "aliases": [
+        "MercedesLabChat"
+      ],
+      "title": "Лаборатория Мерседес",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: mercedeslabchat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T08:26:37+00:00",
+      "sampled_messages": 96,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2109033439,
+      "username": "MersBenzChat",
+      "aliases": [
+        "MersBenzChat"
+      ],
+      "title": "Чат MersBenz W204/W205/W212/W213/X204",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: mersbenzchat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T04:25:37+00:00",
+      "sampled_messages": 94,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2207825712,
+      "username": "porsche_cayenne958",
+      "aliases": [
+        "porsche_cayenne958"
+      ],
+      "title": "PORSCHE - Обмен опытом/Exchange of experience",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: porsche_cayenne958"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T04:29:34+00:00",
+      "sampled_messages": 73,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1762278512,
+      "username": "pro_mercedes_chat",
+      "aliases": [
+        "pro_mercedes_chat"
+      ],
+      "title": "Чат PRO Mercedes",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: pro_mercedes_chat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T04:14:10+00:00",
+      "sampled_messages": 93,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2311398979,
+      "username": "auto_azia_express",
+      "title": "Китай Авто | Chat",
+      "aliases": [
+        "auto_azia_express"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 4481944294,
+      "username": "autocnchat",
+      "title": "На авто в Китай самостоятельно. Чат для туристов. На машине в Китай",
+      "aliases": [
+        "autocnchat"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 3705132815,
+      "username": "AutoConciergeFeedBack",
+      "title": "Отзывы | Автоконсьерж Эдуард",
+      "aliases": [
+        "AutoConciergeFeedBack"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 1953821481,
+      "username": "Autonarium_chat",
+      "title": "Autonarium Live",
+      "aliases": [
+        "Autonarium_chat"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl"
+      ]
+    },
+    {
+      "id": 1190256449,
+      "username": "autozapretRU",
+      "title": "Запрет,кредит,залог,лизинг🔥🔥🔥",
+      "aliases": [
+        "autozapretRU"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl"
+      ]
+    },
+    {
+      "id": 2243260423,
+      "username": "avto_moskva9",
+      "title": "АВТОРЫНОК САНКТ-ПЕТЕРБУРГА РФ 🔥 🆘",
+      "aliases": [
+        "avto_moskva9"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 1655857470,
+      "username": "avtobezzabot",
+      "title": "АВТОБЕЗЗАБОТ Китай | AVTOBEZZABOT Китай | | ЧАТ | Автомобили из Китая",
+      "aliases": [
+        "avtobezzabot"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 1581406597,
+      "username": "avtootzivi",
+      "title": "ОТЗЫВЫ KoreaAutoLife",
+      "aliases": [
+        "avtootzivi"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 2282676988,
+      "username": "avtopapa777",
+      "title": "Автоподбор Москва",
+      "aliases": [
+        "avtopapa777"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 2265673066,
+      "username": "chatmulticar1",
+      "title": "MultiCar | Авто Китай, Корея, Япония",
+      "aliases": [
+        "chatmulticar1"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 3425359992,
+      "username": "ChinAvtodomChat",
+      "title": "Китайские Автодома Chat",
+      "aliases": [
+        "ChinAvtodomChat"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 1666496980,
+      "username": "dnrtnf",
+      "title": "ПРОДАЖА АВТОРЫНОК МОСКВА РОСТОВ",
+      "aliases": [
+        "dnrtnf"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 1821232429,
+      "username": "encarschat",
+      "title": "E.N. Cars Чат",
+      "aliases": [
+        "encarschat"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/moscow-moregroups-geo.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/new-groups-search.jsonl"
+      ]
+    },
+    {
+      "id": 1979077014,
+      "username": "enservis",
+      "title": "E.N. Cars Сервис",
+      "aliases": [
+        "enservis"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages.jsonl"
+      ]
+    },
+    {
+      "id": 1414769352,
+      "username": "exeedchat",
+      "aliases": [
+        "exeedchat"
+      ],
+      "title": "Чат EXEED Russia",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: exeedchat"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-26T06:19:08+00:00",
+      "sampled_messages": 95,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 1472059796,
+      "username": "fakerchat_podbor",
+      "aliases": [
+        "fakerchat_podbor"
+      ],
+      "title": "ФАКЕР АВТО ЧАТ 💬",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: fakerchat_podbor"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T10:08:48+00:00",
+      "sampled_messages": 66,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2697402733,
+      "username": "KIT_AVTOZAKAZ_CHAT",
+      "title": "КИТАЙ -AVTOZAKAZ - запчасти из Китая (группа, чат)",
+      "aliases": [
+        "KIT_AVTOZAKAZ_CHAT"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 2045680187,
+      "username": "leasing_auto_ru",
+      "title": "Лизинг | Изъятые",
+      "aliases": [
+        "leasing_auto_ru"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl"
+      ]
+    },
+    {
+      "id": 2057021900,
+      "username": "lixiangkzn",
+      "title": "Lixiang Kazan Лисянг Казань",
+      "aliases": [
+        "lixiangkzn"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery-aliases.jsonl",
+        "outreach/storage/mskwrap-li-2026-11-24/group-discovery.jsonl"
+      ]
+    },
+    {
+      "id": 1339093316,
+      "username": "moskva_avto1",
+      "title": "🚘 Москва АВТО",
+      "aliases": [
+        "moskva_avto1"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 4344213470,
+      "username": "otzyvy_avto_v_rf",
+      "title": "📌Отзывы 🟢АВТО В РФ 🇷🇺СПЕЦ СКЛАД",
+      "aliases": [
+        "otzyvy_avto_v_rf"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 2142348430,
+      "username": "rav4_50",
+      "title": "Toyota RAV4 5 XA50",
+      "aliases": [
+        "rav4_50"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl"
+      ]
+    },
+    {
+      "id": 3425409959,
+      "username": "rav4_60",
+      "title": "Toyota Rav 4 (XA 60) Wildlander",
+      "aliases": [
+        "rav4_60"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-3.jsonl"
+      ]
+    },
+    {
+      "id": 1816243049,
+      "username": "teslaclub_russia",
+      "aliases": [
+        "teslaclub_russia"
+      ],
+      "title": "Tesla Сообщество ⚡️",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: teslaclub_russia"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-23T10:50:49+00:00",
+      "sampled_messages": 96,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2397987506,
+      "username": "texxaspro",
+      "aliases": [
+        "texxaspro"
+      ],
+      "title": "TeXXas Прошивка ГУ и чип ⛑️",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: texxaspro"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T08:38:04+00:00",
+      "sampled_messages": 91,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2315967663,
+      "username": "vinchinachina",
+      "title": "Автомобили из МАНЬЧЖУРИИ (Китай) Chat",
+      "aliases": [
+        "vinchinachina"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-deep-2026-11-21/discovery.jsonl"
+      ]
+    },
+    {
+      "id": 1610620798,
+      "username": "voyahchat",
+      "title": "Voyah Chat",
+      "aliases": [
+        "voyahchat"
+      ],
+      "discovery_sources": [
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-2.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages-3.jsonl",
+        "outreach/storage/mskwrap-telegram-2026-11-21/public-messages.jsonl"
+      ]
+    },
+    {
+      "id": 1750785699,
+      "username": "zeecar",
+      "aliases": [
+        "zeecar"
+      ],
+      "title": "Zeecar | Обсуждения",
+      "discovery_sources": [
+        "outreach/storage/mskwrap-cabinet-transfer-2026-11-25/group-expansion-samples-2026-11-27.json",
+        "resolve: zeecar"
+      ],
+      "added_at": "2026-11-27",
+      "geo_scope": "national_club_moscow_filter_required",
+      "moscow_filter_required": true,
+      "latest_message_at_check": "2026-11-27T07:34:12+00:00",
+      "sampled_messages": 30,
+      "public_id_verified": true,
+      "selection_note": "Открытый клуб/обсуждение подходящих автомобилей; Москва/МО каждого адресата проверяется отдельно. Реклама не является запросом.",
+      "latest_activity_basis": "substantive_message_text_sample; service messages excluded"
+    },
+    {
+      "id": 2044770017,
+      "username": "zevs_msk_chat",
+      "aliases": [
+        "zevs_msk_chat"
+      ],
+      "title": "Чат zevs",
+      "discovery_sources": [
+        "/Users/alex/.config/outreach-artem/expansion-2026-11-29/metadata.json",
+        "https://t.me/zevs_msk"
+      ],
+      "added_at": "2026-11-29",
+      "geo_scope": "local_moscow_source_individual_location_required",
+      "moscow_filter_required": true,
+      "public_id_verified": true,
+      "monitoring_status": "active_public_group",
+      "initial_review_window_start_moscow": "2026-11-26T00:00:00+03:00",
+      "selection_note": "User requested addition and multi-day review. Source geography is not proof of an individual author location, vehicle or service need.",
+      "initial_review_completed_at": "2026-11-29T06:35:16.544169+00:00",
+      "initial_review_cutoff_moscow": "2026-11-26T00:00:00+03:00",
+      "initial_review_complete": true,
+      "initial_review_records": 1,
+      "initial_review_text_records": 1,
+      "initial_review_note": "За период один текстовый автопост сервиса, новых текстовых вопросов участников не было.",
+      "initial_review_receipt": "/Users/alex/.config/outreach-artem/expansion-2026-11-29/quality-audit.json"
+    },
+    {
+      "id": 2902883466,
+      "username": "notonlycommunity",
+      "aliases": [
+        "notonlycommunity"
+      ],
+      "title": "NOT ONLY PEOPLE & CARS | Автокомьюнити Москвы",
+      "discovery_sources": [
+        "/Users/alex/.config/outreach-artem/expansion-2026-11-29/metadata.json",
+        "https://t.me/notonlycommunity"
+      ],
+      "added_at": "2026-11-29",
+      "geo_scope": "local_moscow_region_source_individual_location_required",
+      "moscow_filter_required": true,
+      "public_id_verified": true,
+      "monitoring_status": "active_public_group",
+      "initial_review_window_start_moscow": "2026-11-26T00:00:00+03:00",
+      "selection_note": "User requested addition and multi-day review. Source geography is not proof of an individual author location, vehicle or service need.",
+      "initial_review_completed_at": "2026-11-29T06:35:16.544169+00:00",
+      "initial_review_cutoff_moscow": "2026-11-26T00:00:00+03:00",
+      "initial_review_complete": true,
+      "initial_review_records": 92,
+      "initial_review_text_records": 88,
+      "initial_review_note": "Живое общение, но в выборке преимущественно сходки, дрифт и старые машины; приоритет ниже первоначального.",
+      "initial_review_receipt": "/Users/alex/.config/outreach-artem/expansion-2026-11-29/quality-audit.json"
+    },
+    {
+      "id": 1866937072,
+      "username": "odiauto_chat",
+      "aliases": [
+        "odiauto_chat"
+      ],
+      "title": "Одинцово АВТО: ЧАТ",
+      "discovery_sources": [
+        "/Users/alex/.config/outreach-artem/expansion-2026-11-29/metadata.json",
+        "https://t.me/odiauto"
+      ],
+      "added_at": "2026-11-29",
+      "geo_scope": "local_moscow_region_source_individual_location_required",
+      "moscow_filter_required": true,
+      "public_id_verified": true,
+      "monitoring_status": "active_public_group",
+      "initial_review_window_start_moscow": "2026-11-26T00:00:00+03:00",
+      "selection_note": "User requested addition and multi-day review. Source geography is not proof of an individual author location, vehicle or service need.",
+      "initial_review_completed_at": "2026-11-29T06:35:16.544169+00:00",
+      "initial_review_cutoff_moscow": "2026-11-26T00:00:00+03:00",
+      "initial_review_complete": true,
+      "initial_review_records": 4,
+      "initial_review_text_records": 4,
+      "initial_review_note": "В основном дорожные новости, один текстовый комментарий участника. Низкая плотность покупательских вопросов.",
+      "initial_review_receipt": "/Users/alex/.config/outreach-artem/expansion-2026-11-29/quality-audit.json"
+    },
+    {
+      "id": 1393333653,
+      "username": "coolraymsk",
+      "aliases": [
+        "coolraymsk"
+      ],
+      "title": "Geely Coolray / Кулрей - Москва и М.О.",
+      "discovery_sources": [
+        "/Users/alex/.config/outreach-artem/expansion-2026-11-29/metadata.json",
+        "https://t.me/coolraymsk"
+      ],
+      "added_at": "2026-11-29",
+      "geo_scope": "local_moscow_region_source_individual_location_required",
+      "moscow_filter_required": true,
+      "public_id_verified": true,
+      "monitoring_status": "active_public_group",
+      "initial_review_window_start_moscow": "2026-11-26T00:00:00+03:00",
+      "selection_note": "User requested addition and multi-day review. Source geography is not proof of an individual author location, vehicle or service need.",
+      "initial_review_completed_at": "2026-11-29T06:35:16.544169+00:00",
+      "initial_review_cutoff_moscow": "2026-11-26T00:00:00+03:00",
+      "initial_review_complete": true,
+      "initial_review_records": 391,
+      "initial_review_text_records": 373,
+      "initial_review_note": "Самая содержательная переписка из новых: эксплуатация, дилеры и выбор гибридов. Город и модель автора проверяются отдельно.",
+      "initial_review_receipt": "/Users/alex/.config/outreach-artem/expansion-2026-11-29/quality-audit.json"
+    },
+    {
+      "id": 1683249216,
+      "username": "DetailingKGB",
+      "aliases": [
+        "DetailingKGB"
+      ],
+      "title": "KGB Detailing Chat",
+      "discovery_sources": [
+        "/Users/alex/.config/outreach-artem/expansion-2026-11-29/metadata.json",
+        "https://t.me/kgbdetailing"
+      ],
+      "added_at": "2026-11-29",
+      "geo_scope": "local_moscow_region_source_individual_location_required",
+      "moscow_filter_required": true,
+      "public_id_verified": true,
+      "monitoring_status": "active_public_group",
+      "initial_review_window_start_moscow": "2026-11-26T00:00:00+03:00",
+      "selection_note": "User requested addition and multi-day review. Source geography is not proof of an individual author location, vehicle or service need.",
+      "initial_review_completed_at": "2026-11-29T06:35:16.544169+00:00",
+      "initial_review_cutoff_moscow": "2026-11-26T00:00:00+03:00",
+      "initial_review_complete": true,
+      "initial_review_records": 75,
+      "initial_review_text_records": 67,
+      "initial_review_note": "Основная тема периода — автохимия, покрытия и общение мастеров. Не считать участников готовыми клиентами на оклейку.",
+      "initial_review_receipt": "/Users/alex/.config/outreach-artem/expansion-2026-11-29/quality-audit.json"
+    },
+    {
+      "id": 2665731670,
+      "username": "autoeventslvchat",
+      "aliases": [
+        "autoeventslvchat"
+      ],
+      "title": "Комментарии АС",
+      "discovery_sources": [
+        "/Users/alex/.config/outreach-artem/expansion-2026-11-29/metadata.json",
+        "https://t.me/AutoEventsLV"
+      ],
+      "added_at": "2026-11-29",
+      "geo_scope": "local_moscow_region_source_individual_location_required",
+      "moscow_filter_required": true,
+      "public_id_verified": true,
+      "monitoring_status": "active_public_group",
+      "initial_review_window_start_moscow": "2026-11-26T00:00:00+03:00",
+      "selection_note": "User requested addition and multi-day review. Source geography is not proof of an individual author location, vehicle or service need.",
+      "initial_review_completed_at": "2026-11-29T06:35:16.544169+00:00",
+      "initial_review_cutoff_moscow": "2026-11-26T00:00:00+03:00",
+      "initial_review_complete": true,
+      "initial_review_records": 13,
+      "initial_review_text_records": 4,
+      "initial_review_note": "В основном анонсы мероприятий; источник для дальнейшего поиска клубов.",
+      "initial_review_receipt": "/Users/alex/.config/outreach-artem/expansion-2026-11-29/quality-audit.json"
+    },
+    {
+      "id": 2710574476,
+      "username": "kvantacar_chat",
+      "aliases": [
+        "kvantacar_chat"
+      ],
+      "title": "KVANTA Чат",
+      "discovery_sources": [
+        "/Users/alex/.config/outreach-artem/expansion-2026-11-29/metadata.json",
+        "https://t.me/kvanta_channel"
+      ],
+      "added_at": "2026-11-29",
+      "geo_scope": "dealer_moscow_source_individual_location_required",
+      "moscow_filter_required": true,
+      "public_id_verified": true,
+      "monitoring_status": "active_public_group",
+      "initial_review_window_start_moscow": "2026-11-26T00:00:00+03:00",
+      "selection_note": "User requested addition and multi-day review. Source geography is not proof of an individual author location, vehicle or service need.",
+      "initial_review_completed_at": "2026-11-29T06:35:16.544169+00:00",
+      "initial_review_cutoff_moscow": "2026-11-26T00:00:00+03:00",
+      "initial_review_complete": true,
+      "initial_review_records": 4,
+      "initial_review_text_records": 1,
+      "initial_review_note": "В выбранном периоде один текстовый пост продавца, покупательских текстовых запросов нет.",
+      "initial_review_receipt": "/Users/alex/.config/outreach-artem/expansion-2026-11-29/quality-audit.json"
+    },
+    {
+      "id": 1598805768,
+      "username": "lisarulit_sales",
+      "aliases": [
+        "lisarulit_sales"
+      ],
+      "title": "Lisa Rulit Cars - Лиса Рулит lisarulit sales",
+      "discovery_sources": [
+        "/Users/alex/.config/outreach-artem/expansion-2026-11-29/metadata.json",
+        "https://t.me/lisacars"
+      ],
+      "added_at": "2026-11-29",
+      "geo_scope": "dealer_moscow_source_individual_location_required",
+      "moscow_filter_required": true,
+      "public_id_verified": true,
+      "monitoring_status": "active_public_group",
+      "initial_review_window_start_moscow": "2026-11-26T00:00:00+03:00",
+      "selection_note": "User requested addition and multi-day review. Source geography is not proof of an individual author location, vehicle or service need.",
+      "initial_review_completed_at": "2026-11-29T06:35:16.544169+00:00",
+      "initial_review_cutoff_moscow": "2026-11-26T00:00:00+03:00",
+      "initial_review_complete": true,
+      "initial_review_records": 13,
+      "initial_review_text_records": 7,
+      "initial_review_note": "Публикации автомобилей и отдельные комментарии; свои запросы оклейки не найдены.",
+      "initial_review_receipt": "/Users/alex/.config/outreach-artem/expansion-2026-11-29/quality-audit.json"
+    }
+  ],
+  "expansion_note": "27.11.2026: user requested additional Moscow/Moscow-region automotive request sources. Newly sampled public clubs include national groups; each candidate must independently confirm Moscow/nearby region. Group count is not lead count.",
+  "expansion_note_2026_11_29": "29.11.2026: user-requested review since 26 November Moscow midnight completed for eight exact new public groups; all added to the standing registry, now 91. No private discussions joined and no new client messages sent."
+}
