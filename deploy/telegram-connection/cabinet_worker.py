@@ -557,6 +557,8 @@ class CabinetWorker:
             if not locked["locked"]:
                 return
             try:
+                if not await rpc_allowed(db, row['id']):
+                    return
                 gate = AccountGate(Store(self.root / 'demand-watch')) if demand_target(row) else None
                 if gate and not gate.allowed():
                     return
@@ -614,8 +616,9 @@ class CabinetWorker:
                 raise
             except LocalBackoff:
                 pass
-            except Exception:
+            except Exception as exc:
                 # Never log exception text: Telegram errors can contain identifiers and RPC parameters.
+                print('cabinet_worker_connection_error', type(exc).__name__, flush=True)
                 await self.update(db, row, "error", qr_svg=None, password_cipher=None, error_code="telegram_connection_failed")
             finally:
                 if demand_task is not None:
