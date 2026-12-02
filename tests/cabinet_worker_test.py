@@ -592,6 +592,15 @@ class WorkerTests(unittest.IsolatedAsyncioTestCase):
         current = await self.worker.state(self.db, self.connection)
         self.assertEqual(current['status'], 'connected')
 
+    async def test_account_rpc_backoff_prevents_opening_session_on_restart(self):
+        from cabinet_media import block_rpc
+        await block_rpc(self.db, self.connection['id'], 60)
+        from unittest.mock import Mock
+        client = Mock(side_effect=AssertionError('must not open a client'))
+        self.worker.client = client
+        await self.worker.connection(self.connection)
+        client.assert_not_called()
+
     async def test_followup_new_reply_after_queue_cancels_without_send(self):
         anchor, job = await self.followup_job()
         await self.db.execute("""INSERT INTO cabinet_messages(owner_id,job_id,connection_id,recipient_id,telegram_message_id,direction,body,sent_at)

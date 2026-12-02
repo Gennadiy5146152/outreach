@@ -14,7 +14,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action', choices=['status', 'sync', 'request-inspect', 'request-scan'])
     args = parser.parse_args()
-    script = '''import json,uuid,asyncio
+    script = '''import json,uuid,asyncio,sys
+sys.path.insert(0,'/app')
 from pathlib import Path
 from cabinet_demand import Store,AccountGate,ACCOUNT,ACCOUNT_ID,CONNECTION,OWNER,PACE
 from cabinet_worker import CabinetWorker
